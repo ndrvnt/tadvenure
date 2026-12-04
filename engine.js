@@ -31,6 +31,36 @@ class ENGINE {
 					this.room();
 				}
 				break;
+			case "LOOK": this.room(); break;
+			case "SAVE": this.save(); break;
+			case "LOAD": this.load(); break;
+			case "CLEAR": this.clear(); break;
+			case "HELP":
+				const COMMAND = [];
+				COMMAND.push("<b>N,E,W,S</b> to move");
+				COMMAND.push("<b>LOOK</b> to read wach the room again");
+				COMMAND.push("<b>EXAMINES [OBJ]</b> Examinate the target object");
+				COMMAND.push("<b>SAVE</b> save the state of the game");
+				COMMAND.push("<b>LOAD</b> load last state saved");
+				COMMAND.push("<b>CLEAR</b> clear the save state");
+
+				this.write(COMMAND.join("<br>"));
+				break;
+			case "EXAMINES":
+				if (!CMD[1]) { this.write("Malformed format.<br><br>Please check HELP"); return; }
+				const obj = this.state.map[this.state.room]["object"];
+				console.log(obj)
+				if (obj) {
+					//there is something
+					obj.forEach(ogg => {
+						if (ogg.name.toUpperCase() == CMD[1]) {
+							this.write(ogg.description);
+						}
+					});
+				} else {
+					this.write("Nothing to examinate here.");
+				}
+				break;
 		}
 		this.command.value = "";
 	}

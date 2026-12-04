@@ -13,6 +13,11 @@ FEATURES:
 - [x] Setup engine at startup
 - [x] Debug command
 - [x] movement command 
-- [ ] look command
+- [x] look command
 - [ ] inventory
-- [ ] take
+- [ ] take command
+- [x] examines command
+- [x] help command
+- [x] save command
+- [x] load command
+- [x] clear command
