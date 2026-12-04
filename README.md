@@ -8,7 +8,7 @@ Write just fu fun.
 
 ___
 
-ROADMAP:
+FEATURES:
 
 - [x] Setup engine at startup
 - [x] Debug command
